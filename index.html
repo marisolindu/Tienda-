@@ -54,7 +54,7 @@ main{max-width:1000px;margin:0 auto;padding:8px 16px 84px;display:grid;grid-temp
 .info h2{font-size:15px;margin:0}
 .price{font-size:17px;font-weight:700}
 select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.add{margin-top:auto;background:var(--accent);color:var(--onaccent);border:0;border-radius:10px;padding:10px;font-weight:600}
+.pq{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding:6px 2px;font-size:13px}.pq+.add{margin-top:4px}.add{margin-top:auto;background:var(--accent);color:var(--onaccent);border:0;border-radius:10px;padding:10px;font-weight:600}
 #drawer{position:fixed;inset:0 0 0 auto;width:min(380px,100%);background:var(--surface);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(110px + env(safe-area-inset-bottom,0px));z-index:20;overflow-y:auto}
 #drawer.open{transform:none}
 #drawer h2{margin:0 0 8px}
@@ -327,7 +327,7 @@ const P = [
   d:["Talle 2 aprox.","Tejido calado con diseño geométrico","Mangas largas acampanadas","Escote en V","Tela semitransparente","Largo mini"]}
 ];
 const $=id=>document.getElementById(id), money=n=>"$"+n.toLocaleString("es-AR");
-let cat="Todo", cart={}, pick={}, q="";
+let cat="Todo", pqty={}, cart={}, pick={}, q="";
 const cats=["Todo",...new Set(P.map(x=>x.c))];
 
 function renderFilters(){
@@ -346,6 +346,7 @@ function renderGrid(){
        ${x.d?`<details class="more"><summary>Ver detalles</summary><ul class="feat">${x.d.map(t=>`<li>${t}</li>`).join("")}</ul></details>`:""}
        ${x.col?`<div class="sw" role="group" aria-label="Color">${x.col.map((c,i)=>`<button type="button" style="--c:${c.h}" aria-label="${c.n}" aria-pressed="${i===0}" data-col="${x.id}|${i}"></button>`).join("")}<small id="cl${x.id}" style="color:var(--mute)">${x.col[0].n}</small></div>`:""}
        ${x.pack?`<small style="color:var(--mute)">${money(x.p)} c/u · curva surtida de talles</small>`:`<select id="s${x.id}" aria-label="Talle de ${x.n}">${x.s.map(t=>`<option>${t}</option>`).join("")}</select>`}
+       <div class="pq"><span>Cantidad</span><div class="qty"><button data-qm="${x.id}" aria-label="Menos">−</button><b id="pq${x.id}">1</b><button data-qp="${x.id}" aria-label="Más">+</button></div></div>
        <button class="add" data-a="${x.id}"${x.st===0?" disabled":""}>${x.st===0?"Agotado":x.pack?"Agregar pack":"Agregar al carrito"}</button></div>
    </article>`).join("");
 }
@@ -403,7 +404,8 @@ function drawer(o){$("drawer").classList.toggle("open",o);$("drawer").setAttribu
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
   if(t.dataset.c){cat=t.dataset.c;renderFilters();renderGrid()}
-  else if(t.dataset.a){const x=P.find(y=>y.id==t.dataset.a),sel=$("s"+x.id),k=x.id+"|"+(sel?sel.value:"Curva")+"|"+(x.col?x.col[pick[x.id]||0].n:"");const lbl=t.textContent;if(x.st!=null&&inCart(x.id)>=x.st){t.textContent=x.st===0?"Agotado":(x.st===1?"Ya está en tu carrito":"Ya agregaste las "+x.st+" disponibles");setTimeout(()=>t.textContent=lbl,1600);return}cart[k]=(cart[k]||0)+1;renderCart();t.textContent="Agregado ✓";setTimeout(()=>t.textContent=lbl,900)}
+  else if(t.dataset.qp||t.dataset.qm){const id=t.dataset.qp||t.dataset.qm,x=P.find(y=>y.id==id);let n=(pqty[id]||1)+(t.dataset.qp?1:-1);const mx=x.st!=null?Math.max(1,x.st-inCart(id)):99;n=Math.max(1,Math.min(n,mx));pqty[id]=n;$("pq"+id).textContent=n}
+  else if(t.dataset.a){const x=P.find(y=>y.id==t.dataset.a),sel=$("s"+x.id),k=x.id+"|"+(sel?sel.value:"Curva")+"|"+(x.col?x.col[pick[x.id]||0].n:"");const lbl=t.textContent;if(x.st!=null&&inCart(x.id)>=x.st){t.textContent=x.st===0?"Agotado":(x.st===1?"Ya está en tu carrito":"Ya agregaste las "+x.st+" disponibles");setTimeout(()=>t.textContent=lbl,1600);return}let n=pqty[x.id]||1;if(x.st!=null)n=Math.min(n,x.st-inCart(x.id));cart[k]=(cart[k]||0)+n;pqty[x.id]=1;{const b=$("pq"+x.id);if(b)b.textContent=1}renderCart();t.textContent="Agregado ✓";setTimeout(()=>t.textContent=lbl,900)}
   else if(t.dataset.col){const[id,i]=t.dataset.col.split("|");pick[id]=+i;t.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===t));$("cl"+id).textContent=P.find(y=>y.id==id).col[+i].n}
   else if(t.dataset.z){openLb(t.dataset.z)}
   else if(t.dataset.go){goCat(t.dataset.go)}

@@ -37,7 +37,7 @@ main{max-width:1000px;margin:0 auto;padding:8px 16px 84px;display:grid;grid-temp
 .badge{position:absolute;top:8px;left:8px;z-index:1;background:var(--accent);color:var(--onaccent);border:2px solid #fff;border-radius:999px;padding:2px 9px;font-size:12px}
 .was{color:var(--mute);font-size:13px;font-weight:500}
 .feat{margin:0;padding-left:16px;font-size:12.5px;color:var(--mute)}
-.wa{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:10;width:50px;height:50px;border-radius:50%;background:#25a244;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.28);opacity:.93}
+.iconbtn{display:inline-grid;place-items:center;text-decoration:none}.igfoot{display:flex;justify-content:center;text-align:left;padding:26px 16px 120px}.igfoot a{display:inline-flex;align-items:center;gap:10px;color:var(--accent);text-decoration:none;font-weight:600;font-size:14px}.igfoot svg{width:24px;height:24px;flex:none}.wa{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:10;width:50px;height:50px;border-radius:50%;background:#25a244;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.28);opacity:.93}
 .wa svg{width:28px;height:28px}
 .picbtn{display:block;width:100%;height:100%;padding:0;border:0;background:none}
 .more summary{cursor:pointer;font-size:13px;font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
@@ -204,6 +204,7 @@ h1,h2,.price,.big,.rt,.sec,.stext h2,.info h2{font-family:var(--serif)}
 <header class="top"><div class="in">
   <div class="logo"><h1 class="brand"><span class="bigM">M</span>arisol</h1><span class="sub">Mayorista y minorista</span></div>
   <div class="tools">
+    <a class="iconbtn" href="https://www.instagram.com/marisol_mayorista_minorista" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
     <button class="iconbtn" id="sbtn" aria-label="Buscar prendas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
     <button class="iconbtn" id="open" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l2.4 12h11l2-8H6"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg><span class="badge2" id="count" hidden>0</span></button>
   </div></div>
@@ -250,6 +251,7 @@ h1,h2,.price,.big,.rt,.sec,.stext h2,.info h2{font-family:var(--serif)}
   <a class="send" id="send" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido por WhatsApp</a>
 </aside>
 
+<footer class="igfoot"><a href="https://www.instagram.com/marisol_mayorista_minorista" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>Seguinos en Instagram <b>@marisol_mayorista_minorista</b></span></a></footer>
 <a class="wa" id="wa" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.3-1.6-2.2-1-1 .9c-1.2-.5-2.2-1.5-2.7-2.7l.9-1-1-2.2z" fill="#fff"/></svg></a>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>

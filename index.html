@@ -237,6 +237,23 @@ select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);b
 @media (prefers-reduced-motion:reduce){.track{animation:none}.ticker{white-space:normal;text-align:center;padding:9px 16px}.track span+span{display:none}.clock{animation:none}.truck,.truck svg{animation:none}.truck{left:40%}}
 @media (prefers-reduced-motion:reduce){#drawer{transition:none}}
 
+/* Bienvenida: solo la primera visita */
+#hola{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:24px;background:#6b1230;color:#faf6ef;text-align:center;overflow:auto;animation:hbg .35s ease-out}
+#hola[hidden]{display:none}
+#hola.fuera{opacity:0;transform:scale(1.06);transition:opacity .35s,transform .35s}
+.hbox{position:relative;margin:auto;width:100%;max-width:360px;padding:48px 20px 40px;border:1px solid rgba(250,246,239,.45);animation:hpum .75s cubic-bezier(.2,1.5,.4,1) .1s both}
+.hbox::before{content:"";position:absolute;inset:7px;border:1px solid rgba(250,246,239,.22);pointer-events:none}
+.hbox h2{margin:0;font-weight:500;color:inherit;font-size:20px;line-height:1.3}
+.hbox h2 b{display:block;font-size:32px;font-weight:700;line-height:1.2;margin-bottom:4px}
+.hbox h2 span{display:block;font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(56px,19vw,80px);line-height:1.2;margin:8px 0 10px;animation:hnom .7s cubic-bezier(.2,1.6,.4,1) .45s both}
+.hbox p{margin:0 0 26px;font-size:15px;line-height:1.5;color:#f1e3d6;animation:hsub .5s ease-out .95s both}
+.hbox button{position:relative;min-height:50px;padding:12px 28px;border:0;border-radius:8px;background:#faf6ef;color:#6b1230;font:inherit;font-weight:700;font-size:16px;cursor:pointer;animation:hsub .5s ease-out 1.1s both}
+.hbox button:focus-visible{outline:3px solid #faf6ef;outline-offset:3px}
+@keyframes hbg{from{opacity:0}}
+@keyframes hpum{from{opacity:0;transform:scale(.55)}}
+@keyframes hnom{from{opacity:0;transform:scale(.3)}}
+@keyframes hsub{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){#hola,#hola *{animation:none}#hola.fuera{transition:none}}
 </style>
 </head>
 <body class="shut">
@@ -320,6 +337,7 @@ select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);b
 </div>
 
 <div class="own" id="own" hidden=""><span id="ownmsg"></span><button type="button" id="undo" hidden="">Deshacer</button></div>
+<div id="hola" role="dialog" aria-modal="true" aria-labelledby="holat" hidden=""><div class="hbox"><h2 id="holat"><b>¡Bienvenidos</b> a Tienda <span>Marisol!</span></h2><p>Ropa por mayor y menor,<br>elegida con dedicación para vos.</p><button type="button" id="holab">Entrar a la tienda</button></div></div>
 <div id="closed"><div class="clbox"><p class="brand">Marisol</p><svg class="hg" viewBox="0 0 48 64" aria-hidden="true"><defs><clipPath id="hgt"><path d="M10 8H38V14C38 24 26 27 26 32H22C22 27 10 24 10 14Z"></path></clipPath><clipPath id="hgb"><path d="M10 56H38V50C38 40 26 37 26 32H22C22 37 10 40 10 50Z"></path></clipPath></defs><g clip-path="url(#hgt)"><rect class="s1" x="8" y="8" width="32" height="24"></rect></g><g clip-path="url(#hgb)"><rect class="s2" x="8" y="32" width="32" height="24"></rect><rect class="s3" x="23.2" y="32" width="1.6" height="24"></rect></g><path d="M10 7V14C10 24 21.5 27 21.5 32C21.5 37 10 40 10 50V57M38 7V14C38 24 26.5 27 26.5 32C26.5 37 38 40 38 50V57" fill="none" stroke="currentColor" stroke-width="2"></path><path d="M6 6H42M6 58H42" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path></svg><h2>Estamos renovando la tienda</h2><p>Estamos cargando nuevos ingresos. Avisaré cuando ya esté activa.</p><a id="cwa" target="_blank" rel="noopener">Escribime por WhatsApp</a><button type="button" id="clback" hidden="">Volver a mi tienda</button></div></div>
 <div id="sheet" hidden=""><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="sht"><h2 id="sht"></h2><div id="shb"></div><button type="button" id="shx">Volver</button></div></div>
 </div>
@@ -713,10 +731,12 @@ function settings(){
   $("shb").innerHTML=`<p>${S.closed?"La tienda está <b>desactivada</b>. Tus clientas ven el aviso de que la estás renovando.":"La tienda está <b>activa</b>. Si la desactivás, tus clientas ven un aviso de que la estás renovando. Vos la seguís viendo."}</p>`+
     (S.closed?btn("open",0,"Activar tienda","go"):btn("close",0,"Desactivar tienda","del"))+
     '<button type="button" id="peek">Ver el mensaje que ven tus clientas</button>'+
+    '<button type="button" id="verhola">Ver la bienvenida</button>'+
     `<button type="button" id="trash"${n?"":" disabled"}>Prendas eliminadas (${n})</button>`;
   $("sheet").hidden=false;$("shx").focus();
   $("peek").onclick=()=>{closeSheet();peek=true;closedUI()};
   $("trash").onclick=openTrash;
+  $("verhola").onclick=()=>{closeSheet();hola()};
 }
 function ownBar(){closedUI()}
 function closeSheet(){$("sheet").hidden=true}
@@ -787,7 +807,13 @@ $("q").addEventListener("keydown",e=>{if(e.key==="Enter")$("q").blur()});
 $("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closeSheet()});
 $("shop").addEventListener("click",settings);
 $("clback").addEventListener("click",()=>{peek=false;closedUI()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSheet();if(!$("hola").hidden)chau()}
+  if(e.key==="Tab"&&!$("hola").hidden){e.preventDefault();$("holab").focus()}});
+// Bienvenida: sale una sola vez por celular. Con la tienda desactivada no sale, y se guarda para cuando se active.
+function hola(){const el=$("hola");el.classList.remove("fuera");el.hidden=false;document.documentElement.style.overflow="hidden";$("holab").focus({preventScroll:true})}
+function chau(){const el=$("hola");if(el.classList.contains("fuera"))return;el.classList.add("fuera");document.documentElement.style.overflow="";
+  try{localStorage.setItem("marisol_hola","1")}catch(e){}setTimeout(()=>{el.hidden=true;el.classList.remove("fuera")},350)}
+$("holab").addEventListener("click",chau);
 (async()=>{try{
   if(!window.claude||!claude.use)return;
   const u=await claude.use("user");if(!u||!(await u.isOwner()))return;
@@ -807,6 +833,8 @@ if(back){
 }
 redraw();
 if(back){if(back.open)drawer(true);scrollTo(0,back.y||0)}
+if($("closed").hidden){let ya=false;try{ya=!!localStorage.getItem("marisol_hola")}catch(e){}
+  if(!ya||/[?&]vista=previa\b/.test(location.search))hola()}
 </script>
 </body>
 </html>

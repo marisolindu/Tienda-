@@ -475,6 +475,17 @@ const P = [
   ph:["img/bikini-cuentas-1.jpg","img/bikini-cuentas-2.jpg"],
   col:[{n:"Verde",h:"#4b5320"},{n:"Negro",h:"#111111"}],
   d:["Talle 1","Disponible en verde y negro","Tela texturada","Triángulo con tiras para atar","Detalle de cuentas"]},
+ {id:52,soon:true,g:"Niños",n:"Short de gasa estampado",c:"Shorts",p:0,s:["4","6","8","10","12"],img:"img/bebe-short-1.jpg",
+  ph:["img/bebe-short-1.jpg","img/bebe-short-2.jpg"],
+  d:["Talles del 4 al 12","Estampas a confirmar","Tela de gasa liviana","Cintura elástica","Con bolsillos"]},
+ {id:53,soon:true,g:"Niños",n:"Remera de nena con volados",c:"Remeras",p:0,s:["4","6","8","10","12"],img:"img/nena-remera-1.jpg",
+  ph:["img/nena-remera-1.jpg","img/nena-remera-2.jpg"],
+  col:[{n:"Rosas rojas",h:"#e0566b"},{n:"Rosas azules",h:"#3b4a86"},{n:"Frutillas",h:"#c8202c"},{n:"Mariposas rojas",h:"#d8362f"},{n:"Mariposas fucsia",h:"#b3305f"}],
+  d:["Talles del 4 al 12","Volados en los hombros","Estampas de flores, frutillas y mariposas"]},
+ {id:54,soon:true,g:"Niños",n:"Malla de nena dos piezas",c:"Ropa de baño",p:0,s:["4","6","8","10","12"],img:"img/nena-malla-1.jpg",
+  ph:["img/nena-malla-1.jpg","img/nena-malla-2.jpg","img/nena-malla-3.jpg"],
+  col:[{n:"Animal print",h:"#c98f6d"},{n:"Unicornio multicolor",h:"#f08fb8"},{n:"Unicornio lila",h:"#d9cde8"},{n:"Estrellas gris",h:"#8d97b5"},{n:"Estrellas lila",h:"#a883c4"}],
+  d:["Talles del 4 al 12","Corpiño y bombacha","Con elástico","Varias estampas"]},
  {id:40,n:"Remera escote en V negra",c:"Remeras",p:8500,s:["2"],img:"img/remera-escote-v-negra.jpg",
   col:[{n:"Negro",h:"#111111"}],
   d:["Talle 2","Escote en V","Lisa"]}
@@ -491,7 +502,7 @@ function calcCats(){cats=["Todo",...[...new Set([...P.filter(x=>!hid(x)&&inG(x))
 // Foto de cada categoría: id del producto que la representa (si no está, usa el primero)
 // 0 = muestra la inicial en vez de una foto
 const CATIMG={"Mujer|Remeras":23,"Hombre|Remeras":0,"Mujer|Pantalones":36,"Mujer|Vestidos":14,"Mujer|Tops":25,"Mujer|Shorts":20,"Mujer|Corsets":26,"Mujer|Bikinis":24,"Mujer|Polleras":22,"Mujer|Sastrero":48,"Hombre|Shorts":1};
-const ORDEN=["Remeras","Shorts","Tops","Vestidos","Sastrero","Corsets","Polleras","Pantalones","Bikinis"];
+const ORDEN=["Remeras","Shorts","Tops","Vestidos","Sastrero","Corsets","Polleras","Pantalones","Bikinis","Ropa de baño","Ajuares","Ropita","Accesorios"];
 // Grupos: un producto sin "g" es de Mujer. Para otros: g:"Hombre", g:"Niños" o g:"Bebés"
 // t:["Sastrero"] = la prenda aparece también en esa categoría, sin salir de la suya
 const cs=x=>[x.c,...(x.t||[])];

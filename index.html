@@ -556,7 +556,8 @@ const pic=x=>x.ph?x.ph[shot[x.id]||0]:(x.col&&x.col[pick[x.id]||0].img)||x.img; 
 const used=id=>Object.keys(cart).reduce((a,k)=>a+(k.split("|")[0]==id?cart[k]:0),0);
 const left=x=>x.soon?0:x.stock==null?Infinity:x.stock-used(x.id);
 function stockUI(x){
-  if(x.stock==null)return "";
+  if(x.soon)return "";
+  if(x.stock==null)return `<select id="q${x.id}" aria-label="Cantidad de ${x.n}">${Array.from({length:x.pack?10:20},(_,i)=>`<option value="${i+1}">Cantidad: ${i+1}</option>`).join("")}</select>`;
   const l=left(x);
   if(x.stock<1)return "<small>Sin stock</small>";
   if(l<1)return "<small>Ya agregaste todo el stock al carrito</small>";
@@ -578,7 +579,7 @@ function renderGrid(){
      <div class="info"><h2>${x.n}</h2><p class="cod">Cód. ${cod(x)}</p><div class="price">${x.soon?'<small style="font-size:14px;color:var(--mute)">Precio a confirmar</small>':x.pack?money(x.p*x.pack)+' <small style="font-size:13px;font-weight:500;color:var(--mute)">pack de '+x.pack+'</small>':money(x.p)+(x.was?' <s class="was">'+money(x.was)+'</s>':'')}</div>
        ${x.d?`<details class="more"><summary>Ver detalles</summary><ul class="feat">${x.d.map(t=>`<li>${t}</li>`).join("")}</ul></details>`:""}
        ${x.col?`<div class="sw" role="group" aria-label="Color">${x.col.map((c,i)=>`<button type="button" style="--c:${c.h}" aria-label="${c.n}" aria-pressed="${i===(pick[x.id]||0)}" data-col="${x.id}|${i}"></button>`).join("")}<small id="cl${x.id}" style="color:var(--mute)">${x.col[pick[x.id]||0].n}</small></div>`:""}
-       ${x.pack?`<small style="color:var(--mute)">${money(x.p)} c/u · curva surtida de talles</small>`:`<select id="s${x.id}" aria-label="Talle de ${x.n}">${x.s.map(t=>`<option>${t}</option>`).join("")}</select>`}
+       ${x.pack?`<small style="color:var(--mute)">${money(x.p)} c/u · curva surtida de talles</small>`:`<select id="s${x.id}" aria-label="Talle de ${x.n}">${x.s.map(t=>`<option value="${t}">Talle ${/^[A-ZÁÉÍÓÚ][a-záéíóú]/.test(t)?t.toLowerCase():t}</option>`).join("")}</select>`}
        <div class="st" id="st${x.id}">${stockUI(x)}</div>
        <button class="add" id="add${x.id}" data-a="${x.id}"${left(x)<1?" disabled":""}>${x.soon?"Próximamente":CART+(x.pack?"Agregar pack":"Agregar al carrito")}</button></div>
    </article>`).join("")||`<p class="none">${q.trim()?"No encontré prendas con esa búsqueda. Probá con otra palabra.":grp==="Niños"?"Muy pronto vas a encontrar ropa de niños.":grp==="Bebés"?({Ajuares:"Muy pronto vas a encontrar ajuares de nacimiento.",Ropita:"Muy pronto vas a encontrar ropita de bebé.",Accesorios:"Muy pronto vas a encontrar accesorios para bebés."}[cat]||"Muy pronto vas a encontrar todo para bebés."):"Por ahora no hay prendas en esta categoría."}</p>`;
